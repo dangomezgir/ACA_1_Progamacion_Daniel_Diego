@@ -3,23 +3,28 @@ UI.__index = UI
 
 function UI.new()
     local self = setmetatable({}, UI)
-    self.livesText = "3"
-    self.scoreText = "0"
-    self.levelText = "1"
+    self.livesText = "Vidas: 3"
+    self.scoreText = "Puntaje: 0"
+    self.levelText = "Nivel: 1"
     
     return self
 end
 
-function UI:updateUI(element)
-    -- PLACEHOLDER: Lógica para actualizar elementos de la UI
-end
-
-function UI:update(dt)
-    -- PLACEHOLDER: Lógica general que corre cada frame
+function UI:update(dt, playerInstance, currentLevel)
+    if playerInstance then
+        self.scoreText = "Puntaje: " .. tostring(playerInstance:getScore())
+        self.livesText = "Vidas: " .. tostring(playerInstance:getLives())
+    end
+    if currentLevel then
+        self.levelText = "Nivel: " .. tostring(currentLevel)
+    end
 end
 
 function UI:draw()
-    -- PLACEHOLDER: Lógica de renderizado
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.print(self.scoreText, 20, 20)
+    love.graphics.print(self.levelText, 380, 20)
+    love.graphics.print(self.livesText, 700, 20)
 end
 
 return UI
