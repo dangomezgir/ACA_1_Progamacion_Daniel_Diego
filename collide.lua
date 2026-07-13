@@ -11,7 +11,7 @@ function Collide.checkBallAndRect(ball, rect)
 end
 
 function Collide.ballWithPaddle(ball, paddle)
-    local isColliding, closestX, closestY = Collide.checkBallAndRect(ball, paddle)
+    local isColliding = Collide.checkBallAndRect(ball, paddle)
     
     if isColliding then
         ball.y = paddle.y - ball.radius

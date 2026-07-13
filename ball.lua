@@ -28,17 +28,17 @@ function Ball:bounceOnWall()
     end
 end
 
-function Ball:collideWith(otherGameObject)
-    local closestX = math.max(otherGameObject.x, math.min(self.x, otherGameObject.x + otherGameObject.width))
-    local closestY = math.max(otherGameObject.y, math.min(self.y, otherGameObject.y + otherGameObject.height))
+-- function Ball:collideWith(otherGameObject)
+--     local closestX = math.max(otherGameObject.x, math.min(self.x, otherGameObject.x + otherGameObject.width))
+--     local closestY = math.max(otherGameObject.y, math.min(self.y, otherGameObject.y + otherGameObject.height))
     
-    local distanceX = self.x - closestX
-    local distanceY = self.y - closestY
+--     local distanceX = self.x - closestX
+--     local distanceY = self.y - closestY
     
-    local distanceSquared = (distanceX * distanceX) + (distanceY * distanceY)
+--     local distanceSquared = (distanceX * distanceX) + (distanceY * distanceY)
     
-    return distanceSquared <= (self.radius * self.radius)
-end
+--     return distanceSquared <= (self.radius * self.radius)
+-- end
 
 function Ball:bounceOnPaddle(paddle) 
     self.y = paddle.y - self.radius
